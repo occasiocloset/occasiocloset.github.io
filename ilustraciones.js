@@ -140,17 +140,20 @@
      Por debajo de 24 px va lisa, en vino. La percha ya no se usa. */
   const TAG = 'M52 0H148L200 52V244Q200 260 184 260H16Q0 260 0 244V52Z';
   let nSimb = 0;
-  const rayas = (sd) => {
+  const rayas = (sd, w = 200, h = 260, fondo = '#B88A9F', tinta = '#8E5468') => {
     let s = sd, x = -6, p = '';
     const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-    while (x < 200) {
+    while (x < w) {
       const sw = 10 + r() * 14, gap = 12 + r() * 12, a = [], b = [];
-      for (let t = -10; t <= 270; t += 24) { a.push(`${(x + (r() - .5) * 3.2).toFixed(1)},${t}`); b.push(`${(x + sw + (r() - .5) * 3.2).toFixed(1)},${t}`); }
-      p += `<polygon points="${a.concat(b.reverse()).join(' ')}" fill="#8E5468" opacity="${(.82 + r() * .18).toFixed(2)}"/>`;
+      for (let t = -10; t <= h + 10; t += 24) { a.push(`${(x + (r() - .5) * 3.2).toFixed(1)},${t}`); b.push(`${(x + sw + (r() - .5) * 3.2).toFixed(1)},${t}`); }
+      p += `<polygon points="${a.concat(b.reverse()).join(' ')}" fill="${tinta}" opacity="${(.82 + r() * .18).toFixed(2)}"/>`;
       x += sw + gap;
     }
-    return `<rect width="200" height="260" fill="#B88A9F"/>${p}`;
+    return `<rect width="${w}" height="${h}" fill="${fondo}"/>${p}`;
   };
+  /* Tela pintada a mano para fondos web: raya horizontal suave, rosa claro con rayas en rosa empolvado */
+  const tela = (w = 600, h = 300, sd = 3) =>
+    `<svg class="tela" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(${w} 0) rotate(90)">${rayas(sd, h, w, '#E8C9D3', '#B88A9F')}</g></svg>`;
   const simbolo = (tam = 32, sd = 11) => {
     const alto = Math.round(tam * 268 / 208), liso = tam < 24, id = 'simb' + (++nSimb);
     const fondo = liso ? `<path d="${TAG}" fill="#6B1E2B"/>`
@@ -163,5 +166,5 @@
   const percha = (tam = 28, grosor = 8) =>
     `<svg class="percha" width="${tam}" height="${Math.round(tam * 0.78)}" viewBox="0 -2 120 94" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="${grosor}" stroke-linecap="round" stroke-linejoin="round"><path d="M60 42 L14 76 Q10 80 16 80 L104 80 Q110 80 106 76 Z"/><path d="M60 42 V32"/><path d="M60 32 A11 11 0 1 1 70.6 17"/></g></svg>`;
 
-  window.OCC_IL = { svgPrenda, icono, percha, simbolo, WMK, COLORES, NOMBRE_COLOR };
+  window.OCC_IL = { svgPrenda, icono, percha, simbolo, tela, WMK, COLORES, NOMBRE_COLOR };
 })();

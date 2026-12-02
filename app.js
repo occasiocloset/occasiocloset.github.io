@@ -5,7 +5,7 @@
 'use strict';
 
 const CFG = window.OCCASIO_CONFIG || {};
-const { svgPrenda, icono, simbolo, WMK, COLORES, NOMBRE_COLOR } = window.OCC_IL;
+const { svgPrenda, icono, simbolo, tela, WMK, COLORES, NOMBRE_COLOR } = window.OCC_IL;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
@@ -294,7 +294,7 @@ function mostrarAcceso(modo = 'inicio') {
   if (!el) { el = document.createElement('section'); el.className = 'acceso'; el.id = 'acceso'; $('#app').insertBefore(el, $('#capas')); }
   const priv = `<a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>`;
   const vistas = {
-    inicio: () => `<div class="bienv">${simbolo(96, 21)}<p class="marca">oc<span class="c2">c</span>asio</p><h1 class="tit voz">Tu armario, mil looks</h1><p>Tu ropa en el móvil, el armario de tus amigas y tus looks en el calendario.</p></div>
+    inicio: () => `<div class="acc-tela" aria-hidden="true">${tela(900, 320, 3)}${simbolo(104, 21)}</div><div class="bienv"><p class="marca">oc<span class="c2">c</span>asio</p><h1 class="tit voz">Tu armario, mil looks</h1><p>Tu ropa en el móvil, el armario de tus amigas y tus looks en el calendario.</p></div>
       <button class="btn pri ancho grande" data-a="acc" data-m="registro">Crear cuenta</button>
       <button class="btn sec ancho grande" data-a="acc" data-m="entrar">Ya tengo cuenta</button>`,
     registro: () => `<button class="ib" data-a="acc" data-m="inicio" aria-label="Atrás">${icono('atras')}</button>
@@ -340,7 +340,7 @@ function mostrarAcceso(modo = 'inicio') {
     'sin-config': () => `<div class="bienv">${simbolo(80, 21)}<p class="marca">oc<span class="c2">c</span>asio</p></div>
       <div class="mensaje"><span class="voz">Falta conectar la base de datos</span><p>Abre <b>config.js</b> y escribe la dirección y la clave pública de tu proyecto de Supabase. Los pasos están en README.md.</p></div>`
   };
-  el.innerHTML = `<div class="acceso-in">${vistas[modo]()}</div>`;
+  el.innerHTML = `<div class="acceso-in${modo === 'inicio' ? ' con-tela' : ''}">${vistas[modo]()}</div>`;
   const primero = $('input', el); if (primero && modo !== 'inicio') setTimeout(() => primero.focus(), 50);
 }
 const quitarAcceso = () => { const el = $('#acceso'); if (el) el.remove(); };
