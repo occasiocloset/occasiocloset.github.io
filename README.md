@@ -45,6 +45,18 @@ Rellena los huecos entre corchetes de `privacidad.html` (nombre, NIF, dirección
 3. Con la primera: *Perfil → Invitar*. Abre ese enlace con la segunda cuenta y acepta la invitación.
 4. Ya podéis ver vuestros armarios, pediros prendas (la otra recibe el aviso al momento), crear looks, apuntarlos en el calendario y publicarlos.
 
+## Remi con IA
+Remi, el asesor de estilo, ya funciona sin hacer nada en **modo básico**: preguntas fijas y propuestas con las reglas de `estilismo.js`. El chat lo indica («modo básico, sin IA»). Para que converse con IA (Claude, de Anthropic), haz esto una vez:
+
+1. **Base de datos.** En Supabase, *SQL Editor*: pega y ejecuta `supabase/remi.sql`. Crea una tabla privada para lo que Remi aprende de cada usuaria (sus amigas no la ven) y el contador del límite diario.
+2. **Clave de Anthropic.** En [console.anthropic.com](https://console.anthropic.com) crea una cuenta de empresa, añade saldo en *Billing* y crea una clave en *API keys*. Cópiala; no la pegues en ningún archivo de la web.
+3. **La función.** En Supabase, *Edge Functions → Deploy a new function → Via Editor*. Ponle de nombre `remi`, borra el ejemplo, pega el contenido de `supabase/functions/remi/index.ts` y pulsa *Deploy*.
+4. **Desactivar la verificación JWT.** En la función `remi`, *Details*: desactiva *Enforce JWT verification* (o *Verify JWT*). La clave pública nueva de Supabase no es un JWT; la propia función comprueba quién llama.
+5. **El secreto.** *Edge Functions → Secrets*: añade `ANTHROPIC_API_KEY` con la clave del paso 2.
+6. **Probar.** Abre la web y habla con Remi. Debajo de su nombre tiene que poner «con IA». Si pone «modo básico», mira los registros en *Edge Functions → remi → Logs*.
+
+Ajustes en `index.ts` (arriba del todo): el modelo (`claude-opus-5-5`), el esfuerzo (`low`) y los límites diarios (60 mensajes por usuaria con cuenta, 20 por visitante y 1.500 en total). Si Claude rechaza una petición por seguridad, la función activa el modelo de reserva que recomienda Anthropic (`fallbacks: "default"`).
+
 ## Cambios después de publicar
 Edita los archivos y vuelve a arrastrar la carpeta a Netlify (*Deploys → arrastra aquí*). Si cambias la base de datos, el SQL nuevo se ejecuta en el SQL Editor.
 
@@ -58,3 +70,7 @@ Edita los archivos y vuelve a arrastrar la carpeta a Netlify (*Deploys → arras
 | `ilustraciones.js` | Iconos, logo y dibujos de prendas sin foto |
 | `privacidad.html` | Política de privacidad |
 | `supabase/esquema.sql` | Tablas, permisos, fotos y funciones |
+| `remi.js` | Remi: conversación, propuestas, valoraciones y avatar |
+| `remi/` | Imágenes de Remi: normal, con los ojos cerrados y máscaras para cambiar de color |
+| `supabase/remi.sql` | Tablas de Remi (preferencias privadas y límite diario) |
+| `supabase/functions/remi/index.ts` | Función que habla con Claude: instrucciones y base de conocimiento de Remi |

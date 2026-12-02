@@ -131,7 +131,8 @@
     izq: '<path d="m14.5 6-6 6 6 6"/>',
     der: '<path d="m9.5 6 6 6-6 6"/>',
     filtro: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-    sobre: '<rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path d="m4 7 8 6 8-6"/>'
+    sobre: '<rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    enviar: '<path d="M12 19V5M6 11l6-6 6 6"/>'
   };
   const icono = (nombre, tam = 22) =>
     `<svg class="ico" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[nombre] || ''}</svg>`;

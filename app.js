@@ -296,7 +296,8 @@ function mostrarAcceso(modo = 'inicio') {
   const vistas = {
     inicio: () => `<div class="acc-tela" aria-hidden="true">${tela(900, 320, 3)}${simbolo(104, 21)}</div><div class="bienv"><p class="marca">oc<span class="c2">c</span>asio</p><h1 class="tit voz">Tu armario, mil looks</h1><p>Tu ropa en el móvil, el armario de tus amigas y tus looks en el calendario.</p></div>
       <button class="btn pri ancho grande" data-a="acc" data-m="registro">Crear cuenta</button>
-      <button class="btn sec ancho grande" data-a="acc" data-m="entrar">Ya tengo cuenta</button>`,
+      <button class="btn sec ancho grande" data-a="acc" data-m="entrar">Ya tengo cuenta</button>
+      ${remiCTA('¿No sabes qué ponerte?', 'Pregúntale a Remi, nuestro asesor de estilo. Sin registrarte.')}`,
     registro: () => `<button class="ib" data-a="acc" data-m="inicio" aria-label="Atrás">${icono('atras')}</button>
       <h1 class="tit voz">Crea tu cuenta</h1>
       <form data-form="registro" novalidate>
@@ -547,6 +548,7 @@ function pHoy() {
   return cabecera(campana() + `<button class="ib borde" data-a="tab" data-t="perfil" aria-label="Tu perfil">${avatar(UID(), 's')}</button>`) +
   `<div class="pant">
     <div class="cab"><p class="eti">${larga(h)}</p><h1 class="tit voz">Hoy, con lo que ya tienes</h1></div>
+    ${remiCTA('Pregúntale a Remi', 'Te propone un look según tu plan y tus gustos')}
     ${tarjeta}
     ${resc.length ? `<div class="sec-t"><div><h2>Rescata del armario</h2><p>Prendas que hace tiempo que no te pones</p></div></div>
       <div class="rescata">${resc.map(p => `<button class="pr" data-a="prenda" data-id="${p.id}">${sticker(p)}<span class="pr-nom">${esc(p.nombre)}</span><span class="pr-sub">${p.ultimo_uso ? haceTxt(p.ultimo_uso) : 'Sin estrenar'}</span></button>`).join('')}</div>` : ''}
@@ -717,6 +719,81 @@ function render() {
 function irA(t, opts = {}) {
   tab = t; ultimaTab = null; render();
   if (opts.ancla) { const a = $('#' + opts.ancla); a && a.scrollIntoView({ block: 'start' }); }
+}
+
+/* =====================================================================
+   REMI · asesor de estilo (remi.js)
+   Aquí se le pasa lo que necesita: tu armario, el de tus amigas, el
+   catálogo de básicos, tus preferencias y cómo hablar con la IA.
+   ===================================================================== */
+const remiCTA = (tit, sub) => window.OCC_REMI
+  ? `<button class="remi-cta" data-a="remi">${window.OCC_REMI.avatarHTML()}<span><b>${esc(tit)}</b><small>${esc(sub)}</small></span>${icono('der', 20)}</button>`
+  : '';
+/* Lo que Remi sabe de ti: en tu cuenta (tabla privada remi_preferencias,
+   que tus amigas no pueden ver) y, de respaldo, en este navegador */
+const claveRemi = () => 'occasio_remi' + (yo ? '_' + UID() : '');
+let remiSinTabla = false;
+async function prefsRemi() {
+  let local = null;
+  try {
+    const t = localStorage.getItem(claveRemi()) || (yo ? localStorage.getItem('occasio_remi') : null);   // lo que contó antes de crear la cuenta
+    local = t ? JSON.parse(t) : null;
+  } catch (_) {}
+  if (!yo || remiSinTabla) return local;
+  const { data, error } = await sb.from('remi_preferencias').select('datos').eq('usuaria', UID()).maybeSingle();
+  if (error) { remiSinTabla = true; console.warn('Remi: falta ejecutar supabase/remi.sql', error.message); return local; }
+  return data ? data.datos : local;
+}
+async function guardarPrefsRemi(p) {
+  try { localStorage.setItem(claveRemi(), JSON.stringify(p)); } catch (_) {}
+  if (!yo || remiSinTabla) return;
+  const { error } = await sb.from('remi_preferencias').upsert({ usuaria: UID(), datos: p, actualizado: new Date().toISOString() });
+  if (error) { remiSinTabla = true; console.warn('Remi: no se han podido guardar las preferencias en tu cuenta.', error.message); }
+}
+/* Llama a la función «remi» de Supabase, que es la que habla con Claude.
+   Si no está creada o falla, devuelve null y Remi sigue en modo básico. */
+async function llamarRemi(cuerpo) {
+  let token = null;
+  if (yo) { const { data } = await sb.auth.getSession(); token = data && data.session && data.session.access_token; }
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 60e3);
+  try {
+    const r = await fetch(`${CFG.supabaseUrl}/functions/v1/remi`, {
+      method: 'POST', signal: ctl.signal,
+      headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseAnonKey, ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+      body: JSON.stringify(cuerpo)
+    });
+    if (r.status === 429) return { limite: true };
+    if (!r.ok) return null;
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+let abriendoRemi = false;
+async function abrirRemi() {
+  if (!window.OCC_REMI || abriendoRemi) return;
+  abriendoRemi = true;
+  let prefs = null;
+  try { prefs = await prefsRemi(); } catch (e) { console.warn(e); } finally { abriendoRemi = false; }
+  const h = hoy();
+  const prenda = p => ({
+    id: p.id, nombre: p.nombre, tipo: p.tipo, color: p.color, temporada: p.temporada, usos: p.usos || 0,
+    recien: !!(p.ultimo_uso && dif(h, p.ultimo_uso) < 7), foto: urlFoto(p.foto_path), entera: esCatalogo(p.foto_path)
+  });
+  window.OCC_REMI.abrir({
+    logueada: !!yo,
+    nombre: yo ? ((S.perfil && S.perfil.nombre) || '') : '',
+    temporada: temporadaActual(),
+    armario: yo ? miArmario().filter(p => !prestadaA(p)).map(prenda) : [],
+    amigas: yo ? deAmigas().filter(p => !tengo(p)).map(p => ({ ...prenda(p), duena: nombre(p.duena) })) : [],
+    catalogo: (window.OCCASIO_CATALOGO || []).map(c => ({ id: c.id, nombre: c.nombre, tipo: c.tipo, color: c.color, temporada: c.temporada, usos: 0, foto: c.foto, entera: true })),
+    prefs,
+    guardarPrefs: p => { guardarPrefsRemi(p).catch(e => console.warn(e)); },
+    llamarIA: CFG.remiIA === false ? null : llamarRemi,
+    guardarLook: async ids => { await crearLook(ids, 'Look de Remi'); },
+    pedirPrenda: yo ? id => abrirPedir(id) : null,
+    crearCuenta: () => mostrarAcceso('registro'),
+    alCerrar: () => { if (yo) refrescar(); }
+  });
 }
 
 /* =====================================================================
@@ -1296,6 +1373,7 @@ const capaDe = b => b.closest('.capa');
 const ACC = {
   /* Acceso */
   acc: b => mostrarAcceso(b.dataset.m),
+  remi: () => abrirRemi(),
 
   tab: b => { cerrarTodas(); tab = b.dataset.t; ultimaTab = null; render(); },
   mas: () => abrirMas(),
