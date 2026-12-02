@@ -5,7 +5,7 @@
 'use strict';
 
 const CFG = window.OCCASIO_CONFIG || {};
-const { svgPrenda, icono, percha, COLORES, NOMBRE_COLOR } = window.OCC_IL;
+const { svgPrenda, icono, simbolo, WMK, COLORES, NOMBRE_COLOR } = window.OCC_IL;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
@@ -45,7 +45,7 @@ const FORMA_TIPO = { arriba: 'camiseta', abajo: 'pantalon', vestido: 'vestido', 
 const FEM_TIPO = { arriba: 1, abajo: 1, vestido: 0, abrigo: 0, calzado: 0, accesorio: 0 };
 const SLOTS = [['arriba', 'Arriba'], ['abajo', 'Abajo o vestido'], ['abrigo', 'Abrigo'], ['calzado', 'Calzado'], ['accesorio', 'Accesorio']];
 const colorTxt = (c, fem) => (NOMBRE_COLOR[c] || [c, c])[fem ? 1 : 0];
-const COLORES_AV = ['#6E4A33', '#3A2A26', '#8C7860', '#5C4A42', '#7A5A44'];
+const COLORES_AV = ['#6B1E2B', '#8E5468', '#3A2A26', '#7A3346', '#5A2F3A'];
 
 /* =====================================================================
    CONEXIÓN Y ESTADO
@@ -212,7 +212,7 @@ function collage(ids, o = {}) {
 const ventana = (archivo, cuerpo) =>
   `<div class="ventana"><div class="v-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(archivo)}</span></div>${cuerpo}</div>`;
 const cabecera = (der = '') =>
-  `<header class="top"><div class="logo">${percha(30, 9)}<b>occasio</b></div><div class="der">${der}</div></header>`;
+  `<header class="top"><div class="logo">${simbolo(26, 5)}${WMK}</div><div class="der">${der}</div></header>`;
 const hojaCab = (eti, tit, voz = true) =>
   `<div class="hoja-cab"><div>${eti ? `<p class="eti">${eti}</p>` : ''}<h2 class="tit ${voz ? 'voz' : ''}">${tit}</h2></div><button class="ib" data-a="cerrar" aria-label="Cerrar">${icono('cerrar')}</button></div>`;
 function campana() {
@@ -268,7 +268,7 @@ function aviso(txt) {
 }
 function notificar(txt, sub = 'ahora') {
   const n = $('#noti');
-  n.innerHTML = `<span class="ic">${percha(22, 10)}</span><div><small>Occasio · ${esc(sub)}</small><p>${esc(txt)}</p></div>`;
+  n.innerHTML = `<span class="ic">${simbolo(20)}</span><div><small>Occasio · ${esc(sub)}</small><p>${esc(txt)}</p></div>`;
   n.classList.add('on');
   clearTimeout(notiT);
   notiT = setTimeout(() => n.classList.remove('on'), 4500);
@@ -294,7 +294,7 @@ function mostrarAcceso(modo = 'inicio') {
   if (!el) { el = document.createElement('section'); el.className = 'acceso'; el.id = 'acceso'; $('#app').insertBefore(el, $('#capas')); }
   const priv = `<a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>`;
   const vistas = {
-    inicio: () => `<div class="bienv">${percha(110, 7)}<p class="marca">occasio</p><h1 class="tit voz">Tu armario, mil looks</h1><p>Tu ropa en el móvil, el armario de tus amigas y tus looks en el calendario.</p></div>
+    inicio: () => `<div class="bienv">${simbolo(96, 21)}<p class="marca">oc<span class="c2">c</span>asio</p><h1 class="tit voz">Tu armario, mil looks</h1><p>Tu ropa en el móvil, el armario de tus amigas y tus looks en el calendario.</p></div>
       <button class="btn pri ancho grande" data-a="acc" data-m="registro">Crear cuenta</button>
       <button class="btn sec ancho grande" data-a="acc" data-m="entrar">Ya tengo cuenta</button>`,
     registro: () => `<button class="ib" data-a="acc" data-m="inicio" aria-label="Atrás">${icono('atras')}</button>
@@ -337,7 +337,7 @@ function mostrarAcceso(modo = 'inicio') {
         <p class="error" role="alert"></p>
         <button class="btn pri ancho grande" type="submit">Guardar contraseña</button>
       </form>`,
-    'sin-config': () => `<div class="bienv">${percha(90, 7)}<p class="marca">occasio</p></div>
+    'sin-config': () => `<div class="bienv">${simbolo(80, 21)}<p class="marca">oc<span class="c2">c</span>asio</p></div>
       <div class="mensaje"><span class="voz">Falta conectar la base de datos</span><p>Abre <b>config.js</b> y escribe la dirección y la clave pública de tu proyecto de Supabase. Los pasos están en README.md.</p></div>`
   };
   el.innerHTML = `<div class="acceso-in">${vistas[modo]()}</div>`;
@@ -1144,7 +1144,7 @@ async function instalarApp() {
     `<p style="margin:-4px 0 16px">Así se abre a pantalla completa, sin la barra del navegador, como cualquier otra app.</p>
     ${ios ? `<ol class="pasos"><li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>«Añadir a pantalla de inicio»</b> y toca <b>Añadir</b>.</li></ol>`
       : `<ol class="pasos"><li>Abre esta página en <b>Chrome</b>.</li><li>Toca el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li></ol>`}
-    <p class="sub" style="margin-top:12px">Después, abre Occasio desde el icono de la percha en tu pantalla de inicio.</p>`, { titulo: 'Instalar Occasio' });
+    <p class="sub" style="margin-top:12px">Después, abre Occasio desde el icono de Occasio en tu pantalla de inicio.</p>`, { titulo: 'Instalar Occasio' });
 }
 
 /* ---------- Panel de administración (solo cuentas de la tabla «admins») ---------- */

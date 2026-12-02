@@ -136,9 +136,32 @@
   const icono = (nombre, tam = 22) =>
     `<svg class="ico" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[nombre] || ''}</svg>`;
 
-  /* Logo: percha cuyo gancho forma la «o» */
+  /* Símbolo de marca (manual v2): etiqueta de tela pintada con la doble «c» cosida en un panel crema.
+     Por debajo de 24 px va lisa, en vino. La percha ya no se usa. */
+  const TAG = 'M52 0H148L200 52V244Q200 260 184 260H16Q0 260 0 244V52Z';
+  let nSimb = 0;
+  const rayas = (sd) => {
+    let s = sd, x = -6, p = '';
+    const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+    while (x < 200) {
+      const sw = 10 + r() * 14, gap = 12 + r() * 12, a = [], b = [];
+      for (let t = -10; t <= 270; t += 24) { a.push(`${(x + (r() - .5) * 3.2).toFixed(1)},${t}`); b.push(`${(x + sw + (r() - .5) * 3.2).toFixed(1)},${t}`); }
+      p += `<polygon points="${a.concat(b.reverse()).join(' ')}" fill="#8E5468" opacity="${(.82 + r() * .18).toFixed(2)}"/>`;
+      x += sw + gap;
+    }
+    return `<rect width="200" height="260" fill="#B88A9F"/>${p}`;
+  };
+  const simbolo = (tam = 32, sd = 11) => {
+    const alto = Math.round(tam * 268 / 208), liso = tam < 24, id = 'simb' + (++nSimb);
+    const fondo = liso ? `<path d="${TAG}" fill="#6B1E2B"/>`
+      : `<clipPath id="${id}"><path d="${TAG}"/></clipPath><g clip-path="url(#${id})">${rayas(sd)}</g><path d="${TAG}" fill="none" stroke="#6B1E2B" stroke-width="6"/><rect x="26" y="104" width="148" height="104" rx="14" fill="#F3ECE1"/>`;
+    return `<svg class="simb" width="${tam}" height="${alto}" viewBox="-4 -4 208 268" aria-hidden="true">${fondo}<circle cx="100" cy="46" r="13" fill="#F3ECE1" stroke="${liso ? 'none' : '#6B1E2B'}" stroke-width="5"/><text x="100" y="186" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="96" letter-spacing="-4"><tspan fill="${liso ? '#F3ECE1' : '#3A2A26'}">c</tspan><tspan fill="${liso ? '#E8C9D3' : '#8E5468'}">c</tspan></text></svg>`;
+  };
+  const WMK = '<span class="wmk" aria-label="occasio">oc<span class="c2">c</span>asio</span>';
+
+  /* Antiguo logo (percha): ya no se usa, se deja por compatibilidad */
   const percha = (tam = 28, grosor = 8) =>
     `<svg class="percha" width="${tam}" height="${Math.round(tam * 0.78)}" viewBox="0 -2 120 94" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="${grosor}" stroke-linecap="round" stroke-linejoin="round"><path d="M60 42 L14 76 Q10 80 16 80 L104 80 Q110 80 106 76 Z"/><path d="M60 42 V32"/><path d="M60 32 A11 11 0 1 1 70.6 17"/></g></svg>`;
 
-  window.OCC_IL = { svgPrenda, icono, percha, COLORES, NOMBRE_COLOR };
+  window.OCC_IL = { svgPrenda, icono, percha, simbolo, WMK, COLORES, NOMBRE_COLOR };
 })();
