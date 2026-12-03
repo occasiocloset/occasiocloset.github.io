@@ -71,6 +71,7 @@ Edita los archivos y vuelve a arrastrar la carpeta a Netlify (*Deploys → arras
 | `privacidad.html` | Política de privacidad |
 | `supabase/esquema.sql` | Tablas, permisos, fotos y funciones |
 | `cosi.js` | Cosi: conversación, propuestas, valoraciones y avatar |
-| `cosi/` | Imágenes de Cosi: normal, con los ojos cerrados y máscaras para cambiar de color |
+| `cosi3d.js` | Cosi en 3D: se mueve solo, se gira arrastrando, parpadea y cambia de color (three.js) |
+| `cosi/` | Modelo 3D aligerado (`cosi.glb`), sus texturas y las imágenes 2D que se ven mientras carga o si el móvil no puede con 3D |
 | `supabase/cosi.sql` | Tablas de Cosi (preferencias privadas y límite diario) |
 | `supabase/functions/cosi/index.ts` | Función que habla con Claude: instrucciones y base de conocimiento de Cosi |

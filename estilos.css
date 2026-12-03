@@ -556,9 +556,30 @@ img,svg{display:block}
 .cosi-id b{display:block;font:800 18px/1.1 var(--sans);letter-spacing:-.02em}
 .cosi-id small{display:block;font-size:12px;color:var(--cafe-2)}
 .cosi-olvidar{padding:0 8px}
-.cosi-esc{position:relative;display:grid;place-items:center;padding:2px 0 8px}
-.cosi-esc::before{content:"";position:absolute;left:50%;bottom:10px;width:120px;height:16px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(58,42,38,.16),transparent)}
-.cosi-esc .cosi-av{--t:clamp(92px,15vh,124px)}
+/* Escenario de Cosi: a la izquierda */
+.cosi-esc{--c:clamp(124px,19vh,176px);position:relative;display:flex;align-items:flex-end;gap:6px;padding:0 16px 4px}
+.cosi-esc::before{content:"";position:absolute;left:16px;bottom:6px;width:var(--c);height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(58,42,38,.16),transparent)}
+.cosi-esc .cosi-av{--t:calc(var(--c) * .83)}
+.cosi-lienzo{display:none;position:relative;flex:none;width:var(--c);height:var(--c);cursor:grab;-webkit-user-select:none;user-select:none}
+.cosi-esc.girando .cosi-lienzo,.girando .cosi-lienzo{cursor:grabbing}
+.cosi-3d{display:block;width:100%;height:100%}
+.cosi-esc.en3d .cosi-av{display:none}
+.cosi-esc.en3d .cosi-lienzo{display:block;animation:cosi-entra .4s var(--out) both}
+.cosi-pista{display:none;font-size:12.5px;color:var(--cafe-2);padding-bottom:14px;max-width:12ch;line-height:1.3}
+.cosi-esc.en3d:not(.girado) .cosi-pista{display:block;animation:cosi-entra .4s .6s var(--out) both}
+.cosi-puntos3{display:none;right:auto;left:calc(16px + var(--c) * .78);top:6px}
+.cosi-esc.en3d .cosi-puntos3{display:flex}
+.cosi-piensa .cosi-puntos3{opacity:1;scale:1}
+@media (min-width:860px){
+  .cosi-pag{display:grid;grid-template-columns:minmax(280px,34%) 1fr;grid-template-rows:auto 1fr auto}
+  .cosi-cab{grid-column:1/-1}
+  .cosi-esc{--c:min(30vw,340px);grid-column:1;grid-row:2/4;flex-direction:column;align-items:center;justify-content:center;padding:0 12px 48px}
+  .cosi-esc::before{left:50%;translate:-50% 0;bottom:auto;top:calc(50% + var(--c) * .5 - 32px)}
+  .cosi-pista{max-width:none;padding:0}
+  .cosi-puntos3{left:calc(50% + var(--c) * .28);top:calc(50% - var(--c) * .5 - 10px)}
+  .cosi-chat{grid-column:2;grid-row:2}
+  .cosi-pie{grid-column:2;grid-row:3}
+}
 .cosi-chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 14px;display:flex;flex-direction:column;gap:10px}
 .cosi-b{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;animation:cosi-entra .28s var(--out) both}
 .cosi-de{align-self:flex-start;background:var(--papel);box-shadow:var(--sombra);border-bottom-left-radius:6px}

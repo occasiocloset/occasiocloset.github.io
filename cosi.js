@@ -239,13 +239,21 @@
   function animo(av, a) {
     if (!av) return;
     av.dataset.animo = a;
+    if (av._c3) av._c3.animo(a);
     if (a === 'feliz' && !reducido()) { av.classList.remove('salta'); void av.offsetWidth; av.classList.add('salta'); }
   }
   function tenir(av, color) {
     if (!av) return;
     const t = color && TINTE[color];
+    av._tinte = t || null;
+    if (av._c3) av._c3.tenir(t || null);
     av.style.setProperty('--tinte', t || 'transparent');
     av.classList.toggle('tenido', !!t);
+  }
+
+  function puede3D() {
+    try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
+    catch (_) { return false; }
   }
 
   /* =====================================================================
@@ -261,7 +269,7 @@
         <div class="cosi-id"><b>Cosi</b><small class="cosi-modo">Tu asesor de estilo</small></div>
         <button class="lnk cosi-olvidar" data-r="gustos" hidden>Mis gustos</button>
       </header>
-      <div class="cosi-esc">${avatarHTML()}</div>
+      <div class="cosi-esc">${avatarHTML()}<div class="cosi-lienzo" aria-hidden="true"></div><span class="cosi-puntos cosi-puntos3" aria-hidden="true"><i></i><i></i><i></i></span><p class="cosi-pista">Arrástrame para girarme</p></div>
       <div class="cosi-chat" role="log" aria-live="polite"></div>
       <div class="cosi-pie">
         <div class="cosi-ops"></div>
@@ -274,6 +282,26 @@
     const $ = s => el.querySelector(s);
     const chat = $('.cosi-chat'), ops = $('.cosi-ops'), form = $('.cosi-esc-txt'), av = $('.cosi-av');
     const pararParpadeo = parpadeo(av);
+
+    /* Cosi en 3D (el modelo original, aligerado). Mientras carga, o si el
+       móvil no puede con 3D, se queda la imagen animada. */
+    const esc3 = $('.cosi-esc');
+    let pistaVista = false;
+    try { pistaVista = !!localStorage.getItem('occasio_cosi_girado'); } catch (_) {}
+    if (pistaVista) esc3.classList.add('girado');
+    if (puede3D()) {
+      import('./cosi3d.js?v=3d1')
+        .then(m => m.crear($('.cosi-lienzo'), {
+          reducido: reducido(),
+          alGirar: () => { esc3.classList.add('girado'); try { localStorage.setItem('occasio_cosi_girado', '1'); } catch (_) {} }
+        }))
+        .then(c3 => {
+          if (!el.isConnected) { c3.destruir(); return; }
+          av._c3 = c3; c3.tenir(av._tinte || null); c3.animo(av.dataset.animo || 'neutro');
+          esc3.classList.add('en3d');
+        })
+        .catch(e => console.warn('Cosi 3D no disponible; sigue la imagen', e));
+    }
 
     let prefs = normaliza(ctx.prefs);
     const st = {
@@ -629,6 +657,7 @@
     /* ---------- Cerrar ---------- */
     function cerrar() {
       pararParpadeo();
+      if (av._c3) { av._c3.destruir(); av._c3 = null; }
       el.classList.remove('on'); el.classList.add('sale');
       setTimeout(() => el.remove(), 280);
       ctx.alCerrar && ctx.alCerrar();
