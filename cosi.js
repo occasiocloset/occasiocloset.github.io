@@ -1,13 +1,13 @@
 /* =====================================================================
-   OCCASIO · Remi, el asesor de estilo
+   OCCASIO · Cosi, el asesor de estilo
    ---------------------------------------------------------------------
-   Remi conversa para conocer tus gustos y te propone looks.
+   Cosi conversa para conocer tus gustos y te propone looks.
 
    Hay dos modos y la interfaz siempre dice en cuál está:
    · «Con IA»: cada respuesta la escribe Claude (Anthropic) a través de
-     la función «remi» de Supabase (supabase/functions/remi). La clave de
+     la función «cosi» de Supabase (supabase/functions/cosi). La clave de
      Anthropic vive en Supabase, nunca en esta página.
-   · «Modo básico»: si la función no está activa o falla, Remi sigue con
+   · «Modo básico»: si la función no está activa o falla, Cosi sigue con
      preguntas fijas y reglas. No hay ningún modelo detrás y no lo finge.
 
    En los dos modos, las prendas de cada propuesta salen de aquí (de tu
@@ -15,7 +15,7 @@
    estilismo.js. La IA solo elige entre esas propuestas y explica por qué:
    no puede inventarse prendas.
 
-   Lo que aprende Remi (gustos y valoraciones) se guarda en tu perfil si
+   Lo que aprende Cosi (gustos y valoraciones) se guarda en tu perfil si
    tienes cuenta, o en este navegador si no.
    ===================================================================== */
 (function () {
@@ -54,7 +54,7 @@
   const OCASION_TXT = { clase: 'ir a clase', trabajo: 'el trabajo', amigas: 'un plan con amigas', cita: 'una cita', fiesta: 'una fiesta', diario: 'el día a día' };
   const TEMP_COLOR = c => (E().PAL[c] || {}).t;
 
-  /* Tono de cada color para teñir a Remi (como un camaleón) */
+  /* Tono de cada color para teñir a Cosi (como un camaleón) */
   const TINTE = {
     negro: '#3A2A26', blanco: '#E9E3DA', crema: '#E8DCC6', beige: '#CDB592', gris: '#9A948F', camel: '#B98A55',
     marron: '#7A5238', vaquero: '#5D7A9A', azul: '#34466B', verde: '#6E7A45', vino: '#6B1E2B', rojo: '#B33A3A', rosa: '#D9A3B3', dorado: '#C9A040'
@@ -211,15 +211,15 @@
   /* =====================================================================
      AVATAR
      ===================================================================== */
-  const AV = 'remi/';
+  const AV = 'cosi/';
   function avatarHTML(cls = '') {
-    return `<div class="remi-av ${cls}" data-animo="neutro" aria-hidden="true">
-      <div class="remi-fig">
-        <img class="remi-a" src="${AV}remi.webp?v=1" alt="" width="360" height="435" decoding="async">
-        <img class="remi-c" src="${AV}remi-ojos.webp?v=1" alt="" width="360" height="435" decoding="async">
-        <span class="remi-tinte"></span>
+    return `<div class="cosi-av ${cls}" data-animo="neutro" aria-hidden="true">
+      <div class="cosi-fig">
+        <img class="cosi-a" src="${AV}cosi.webp?v=1" alt="" width="360" height="435" decoding="async">
+        <img class="cosi-c" src="${AV}cosi-ojos.webp?v=1" alt="" width="360" height="435" decoding="async">
+        <span class="cosi-tinte"></span>
       </div>
-      <span class="remi-puntos"><i></i><i></i><i></i></span>
+      <span class="cosi-puntos"><i></i><i></i><i></i></span>
     </div>`;
   }
   /* Parpadeo con ritmo natural: a veces doble */
@@ -254,25 +254,25 @@
   function abrir(ctx) {
     const capas = document.getElementById('capas');
     const el = document.createElement('div');
-    el.className = 'capa remi-capa';
-    el.innerHTML = `<section class="pag remi-pag" role="dialog" aria-modal="true" aria-label="Remi, tu asesor de estilo" tabindex="-1">
-      <header class="remi-cab">
+    el.className = 'capa cosi-capa';
+    el.innerHTML = `<section class="pag cosi-pag" role="dialog" aria-modal="true" aria-label="Cosi, tu asesor de estilo" tabindex="-1">
+      <header class="cosi-cab">
         <button class="ib" data-r="cerrar" aria-label="Cerrar">${IL().icono('atras')}</button>
-        <div class="remi-id"><b>Remi</b><small class="remi-modo">Tu asesor de estilo</small></div>
-        <button class="lnk remi-olvidar" data-r="gustos" hidden>Mis gustos</button>
+        <div class="cosi-id"><b>Cosi</b><small class="cosi-modo">Tu asesor de estilo</small></div>
+        <button class="lnk cosi-olvidar" data-r="gustos" hidden>Mis gustos</button>
       </header>
-      <div class="remi-esc">${avatarHTML()}</div>
-      <div class="remi-chat" role="log" aria-live="polite"></div>
-      <div class="remi-pie">
-        <div class="remi-ops"></div>
-        <form class="remi-esc-txt" hidden><input class="inp" name="t" maxlength="400" autocomplete="off" placeholder="Escríbele a Remi" aria-label="Escríbele a Remi"><button class="btn pri" type="submit" aria-label="Enviar">${IL().icono('enviar', 20)}</button></form>
+      <div class="cosi-esc">${avatarHTML()}</div>
+      <div class="cosi-chat" role="log" aria-live="polite"></div>
+      <div class="cosi-pie">
+        <div class="cosi-ops"></div>
+        <form class="cosi-esc-txt" hidden><input class="inp" name="t" maxlength="400" autocomplete="off" placeholder="Escríbele a Cosi" aria-label="Escríbele a Cosi"><button class="btn pri" type="submit" aria-label="Enviar">${IL().icono('enviar', 20)}</button></form>
       </div>
     </section>`;
     capas.appendChild(el);
     void el.offsetWidth; el.classList.add('on');
 
     const $ = s => el.querySelector(s);
-    const chat = $('.remi-chat'), ops = $('.remi-ops'), form = $('.remi-esc-txt'), av = $('.remi-av');
+    const chat = $('.cosi-chat'), ops = $('.cosi-ops'), form = $('.cosi-esc-txt'), av = $('.cosi-av');
     const pararParpadeo = parpadeo(av);
 
     let prefs = normaliza(ctx.prefs);
@@ -290,23 +290,23 @@
     const guardar = () => { try { ctx.guardarPrefs(prefs); } catch (e) { console.warn(e); } };
     // «con IA» solo cuando la IA ha respondido de verdad
     const modoTxt = () => {
-      $('.remi-modo').textContent = st.modo === 'basico' ? 'Tu asesor de estilo · modo básico, sin IA' : st.iaOk ? 'Tu asesor de estilo · con IA' : 'Tu asesor de estilo';
+      $('.cosi-modo').textContent = st.modo === 'basico' ? 'Tu asesor de estilo · modo básico, sin IA' : st.iaOk ? 'Tu asesor de estilo · con IA' : 'Tu asesor de estilo';
       form.hidden = st.modo !== 'ia';
     };
     const conoce = () => !!(prefs.estilo || prefs.colores_si.length || prefs.valoraciones.length);
-    $('.remi-olvidar').hidden = !conoce();
+    $('.cosi-olvidar').hidden = !conoce();
 
     function scroll() { requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; }); }
     function dice(texto, extra = '') {
       const b = document.createElement('div');
-      b.className = 'remi-b remi-de';
+      b.className = 'cosi-b cosi-de';
       b.innerHTML = `<p>${esc(texto)}</p>${extra}`;
       chat.appendChild(b); scroll();
       return b;
     }
     function digo(texto) {
       const b = document.createElement('div');
-      b.className = 'remi-b remi-yo';
+      b.className = 'cosi-b cosi-yo';
       b.innerHTML = `<p>${esc(texto)}</p>`;
       chat.appendChild(b); scroll();
     }
@@ -315,7 +315,7 @@
       if (!lst || !lst.length) return;
       const sel = new Set();
       const wrap = document.createElement('div');
-      wrap.className = 'chips remi-chips';
+      wrap.className = 'chips cosi-chips';
       lst.forEach(([k, t, extra]) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'chip'; b.dataset.k = k;
@@ -334,7 +334,7 @@
       let listo;
       if (multi) {
         listo = document.createElement('button');
-        listo.type = 'button'; listo.className = 'btn pri peq remi-listo'; listo.textContent = 'Listo'; listo.disabled = true;
+        listo.type = 'button'; listo.className = 'btn pri peq cosi-listo'; listo.textContent = 'Listo'; listo.disabled = true;
         listo.addEventListener('click', () => {
           const ks = lst.filter(x => sel.has(x[0])).map(x => x[0]), ts = lst.filter(x => sel.has(x[0])).map(x => x[1]);
           ops.innerHTML = ''; alListo(ks, ts);
@@ -342,7 +342,7 @@
         ops.appendChild(listo);
       }
     }
-    const pensando = on => { st.ocupado = on; el.classList.toggle('remi-piensa', on); animo(av, on ? 'piensa' : 'neutro'); };
+    const pensando = on => { st.ocupado = on; el.classList.toggle('cosi-piensa', on); animo(av, on ? 'piensa' : 'neutro'); };
     const espera = ms => new Promise(r => setTimeout(r, reducido() ? 0 : ms));
 
     /* ---------- Tarjeta de look ---------- */
@@ -350,19 +350,19 @@
       const media = p.foto
         ? `<img ${p.entera ? 'class="entera" ' : ''}src="${esc(p.foto)}" alt="" loading="lazy">`
         : IL().svgPrenda(({ arriba: 'camiseta', abajo: 'pantalon', vestido: 'vestido', abrigo: 'abrigo', calzado: 'zapatillas', accesorio: 'bolso' })[p.tipo], p.color, null, p.nombre);
-      return `<figure class="remi-pr">${media}<figcaption>${esc(p.nombre)}${p.duena ? `<small>de ${esc(p.duena)}</small>` : ''}</figcaption></figure>`;
+      return `<figure class="cosi-pr">${media}<figcaption>${esc(p.nombre)}${p.duena ? `<small>de ${esc(p.duena)}</small>` : ''}</figcaption></figure>`;
     }
     function lookHTML(prop, razon, amiga) {
       const ps = prop.ids.map(id => buscar(ctx, id)).filter(Boolean);
       const N = E().NOMBRE, C = IL().COLORES;
       const pal = (prop.analisis.paleta || []).map(x => `<span class="paleta-c"><i style="background:${C[x.color] || '#ccc'}"></i><b>${esc(cap(N[x.color] || x.color))}</b><small>${x.papel}</small></span>`).join('');
-      return `<div class="remi-look">
-        ${prop.fuente === 'catalogo' ? `<p class="remi-nota">${ctx.logueada ? 'Aún no hay prendas suficientes en tu armario: te lo enseño con básicos del catálogo.' : 'Aún no conozco tu armario: te lo enseño con básicos del catálogo de Occasio.'}</p>` : ''}
-        <div class="remi-prs">${ps.map(prendaHTML).join('')}</div>
-        ${pal ? `<div class="paleta-cols remi-pal">${pal}</div>` : ''}
-        <p class="remi-razon"><b>Por qué:</b> ${esc(razon)}</p>
-        ${amiga ? `<div class="remi-amiga">${prendaHTML(amiga.prenda)}<p><b>Dale un giro:</b> ${esc(amiga.texto)}</p>${ctx.pedirPrenda ? `<button class="btn sec mini" data-r="pedir" data-id="${esc(amiga.prenda.id)}">Pedírsela</button>` : ''}</div>` : ''}
-        <div class="remi-val" role="group" aria-label="¿Qué te parece?">
+      return `<div class="cosi-look">
+        ${prop.fuente === 'catalogo' ? `<p class="cosi-nota">${ctx.logueada ? 'Aún no hay prendas suficientes en tu armario: te lo enseño con básicos del catálogo.' : 'Aún no conozco tu armario: te lo enseño con básicos del catálogo de Occasio.'}</p>` : ''}
+        <div class="cosi-prs">${ps.map(prendaHTML).join('')}</div>
+        ${pal ? `<div class="paleta-cols cosi-pal">${pal}</div>` : ''}
+        <p class="cosi-razon"><b>Por qué:</b> ${esc(razon)}</p>
+        ${amiga ? `<div class="cosi-amiga">${prendaHTML(amiga.prenda)}<p><b>Dale un giro:</b> ${esc(amiga.texto)}</p>${ctx.pedirPrenda ? `<button class="btn sec mini" data-r="pedir" data-id="${esc(amiga.prenda.id)}">Pedírsela</button>` : ''}</div>` : ''}
+        <div class="cosi-val" role="group" aria-label="¿Qué te parece?">
           <button class="chip" data-r="val" data-ok="1">Me encanta</button>
           <button class="chip" data-r="val" data-ok="0">No es para mí</button>
         </div>
@@ -403,7 +403,7 @@
       if (r === 'pedir' && ctx.pedirPrenda) return ctx.pedirPrenda(b.dataset.id);
       if (r === 'gustos') return gustos();
       if (r === 'val' && st.ultima) {
-        const caja = b.closest('.remi-val'); if (!caja || caja.dataset.hecho) return;
+        const caja = b.closest('.cosi-val'); if (!caja || caja.dataset.hecho) return;
         caja.dataset.hecho = '1';
         const ok = b.dataset.ok === '1';
         caja.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.disabled = true; });
@@ -413,7 +413,7 @@
     function valorar(ok) {
       const v = { f: new Date().toISOString().slice(0, 10), ids: st.ultima.ids, colores: coloresDe(ctx, st.ultima.ids), ok, ocasion: st.ocasion || null };
       if (ok) {
-        prefs.valoraciones.push(v); guardar(); $('.remi-olvidar').hidden = false; st.props = [];
+        prefs.valoraciones.push(v); guardar(); $('.cosi-olvidar').hidden = false; st.props = [];
         animo(av, 'feliz');
         const basico = () => { dice(azar(['¡Me lo apunto! La próxima vez tiraré más por ahí.', 'Anotado: este estilo va contigo.'])); siguientes(); };
         if (st.modo === 'ia') return hablarIA('Me encanta este look.', basico);
@@ -428,7 +428,7 @@
         // (no se castigan los colores que ella misma dijo que le gustan)
         if (k === 'colores') { v.ids = []; v.colores = v.colores.filter(c => !prefs.colores_si.includes(c)); }
         else if (k !== 'prenda') v.colores = [];
-        prefs.valoraciones.push(v); guardar(); $('.remi-olvidar').hidden = false;
+        prefs.valoraciones.push(v); guardar(); $('.cosi-olvidar').hidden = false;
         st.props = [];   // recalcular con lo aprendido
         if (k === 'arreglado' && prefs.estilo !== 'deportivo') prefs.estilo = prefs.estilo === 'clasico' ? 'minimal' : 'comodo';
         if (k === 'sencillo' && ['comodo', 'deportivo', 'nose', null].includes(prefs.estilo)) prefs.estilo = 'minimal';
@@ -451,7 +451,7 @@
         ? `Esto es lo que sé de ti: ${lista(l)}${n ? `${l.length ? '. Y ' : ''}has valorado ${n} ${n === 1 ? 'look' : 'looks'}` : ''}.`
         : 'Todavía no sé nada de ti.');
       opciones([['seguir', 'Seguir'], ['olvidar', 'Olvidar mis gustos']], false, ([k]) => {
-        if (k === 'olvidar') { prefs = prefsVacias(); guardar(); $('.remi-olvidar').hidden = true; tenir(av, null); dice('Hecho, empiezo de cero.'); st.historial = []; return preguntarOcasion(); }
+        if (k === 'olvidar') { prefs = prefsVacias(); guardar(); $('.cosi-olvidar').hidden = true; tenir(av, null); dice('Hecho, empiezo de cero.'); st.historial = []; return preguntarOcasion(); }
         return st.ultima ? siguientes() : preguntarOcasion();
       });
     }
@@ -547,7 +547,7 @@
     }
 
     /* =====================================================================
-       MODO CON IA (función «remi» de Supabase + Claude)
+       MODO CON IA (función «cosi» de Supabase + Claude)
        ===================================================================== */
     function contexto() {
       st.props = proponer(ctx, prefs, st.ocasion, 4, st.mostradas);
@@ -580,7 +580,7 @@
       try {
         r = await ctx.llamarIA({ mensajes: st.historial.slice(-16), contexto: contexto() });
       } catch (e) {
-        console.warn('Remi IA', e);
+        console.warn('Cosi IA', e);
         r = null;
       }
       pensando(false);
@@ -600,7 +600,7 @@
         nuevo.notas = [...new Set([...prefs.notas, ...((p.notas || []).map(n => String(n).slice(0, 140)))])].slice(-12);
         if (p.ocasion && OCASIONES.some(o => o[0] === p.ocasion)) st.ocasion = p.ocasion;
         prefs = nuevo; guardar();
-        if (conoce()) $('.remi-olvidar').hidden = false;
+        if (conoce()) $('.cosi-olvidar').hidden = false;
         if (prefs.colores_si.length && !st.ultima) tenir(av, prefs.colores_si[0]);
       }
       animo(av, ['feliz', 'piensa', 'duda', 'neutro'].includes(r.animo) ? r.animo : 'neutro');
@@ -641,11 +641,11 @@
     modoTxt();
     setTimeout(() => el.querySelector('section').focus({ preventScroll: true }), 60);
     const hola = ctx.nombre ? `¡Hola, ${ctx.nombre}! ` : '¡Hola! ';
-    if (conoce()) dice(`${hola}Soy Remi. Ya sé un poco de tu estilo, así que vamos al grano.`);
-    else dice(`${hola}Soy Remi. Te ayudo a decidir qué ponerte${ctx.armario.length ? ' con la ropa que ya tienes' : ''}. Te haré unas preguntas cortas para conocerte.`);
+    if (conoce()) dice(`${hola}Soy Cosi. Ya sé un poco de tu estilo, así que vamos al grano.`);
+    else dice(`${hola}Soy Cosi. Te ayudo a decidir qué ponerte${ctx.armario.length ? ' con la ropa que ya tienes' : ''}. Te haré unas preguntas cortas para conocerte.`);
     setTimeout(preguntarOcasion, reducido() ? 0 : 450);
   }
 
   /* Avatar pequeño para botones y tarjetas */
-  window.OCC_REMI = { abrir, avatarHTML, normaliza };
+  window.OCC_COSI = { abrir, avatarHTML, normaliza };
 })();

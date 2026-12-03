@@ -1,7 +1,7 @@
 // =====================================================================
-// OCCASIO · Función «remi» (Supabase Edge Function)
+// OCCASIO · Función «cosi» (Supabase Edge Function)
 // ---------------------------------------------------------------------
-// Recibe la conversación con Remi y el contexto que calcula la app
+// Recibe la conversación con Cosi y el contexto que calcula la app
 // (preferencias, armario, prendas de amigas y looks candidatos ya
 // puntuados con estilismo.js) y le pide a Claude la siguiente respuesta.
 //
@@ -11,7 +11,7 @@
 //   no inventa prendas. Aquí se vuelve a comprobar antes de responder.
 // · Límite diario de mensajes por usuaria, por visitante y en total.
 //
-// Pasos para activarla: README.md › «Remi con IA».
+// Pasos para activarla: README.md › «Cosi con IA».
 // =====================================================================
 import Anthropic from "npm:@anthropic-ai/sdk@1.9.0";
 import { betaZodOutputFormat } from "npm:@anthropic-ai/sdk@1.9.0/helpers/beta/zod";
@@ -26,7 +26,7 @@ const LIMITE_VISITANTE = 20;            // mensajes al día por visitante sin cu
 const LIMITE_TOTAL = 1500;              // mensajes al día entre todas (tope de gasto)
 const ORIGENES = ["https://occasiocloset.github.io", "http://localhost:8420"];
 
-/* ---------- Vocabulario compartido con remi.js ---------- */
+/* ---------- Vocabulario compartido con cosi.js ---------- */
 const COLORES = ["negro", "blanco", "crema", "beige", "gris", "camel", "marron", "vaquero", "azul", "verde", "vino", "rojo", "rosa", "dorado"] as const;
 const OCASIONES = ["clase", "trabajo", "amigas", "cita", "fiesta", "diario"] as const;
 const ESTILOS = ["comodo", "clasico", "romantico", "minimal", "atrevido", "deportivo", "nose"] as const;
@@ -37,7 +37,7 @@ const PRESUPUESTOS = ["cero", "poco", "medio", "libre"] as const;
 
 /* ---------- Formato de la respuesta (salida estructurada) ---------- */
 const Respuesta = z.object({
-  mensaje: z.string().describe("Lo que dice Remi: 1-3 frases cortas, de tú, en español de España. Como mucho una pregunta."),
+  mensaje: z.string().describe("Lo que dice Cosi: 1-3 frases cortas, de tú, en español de España. Como mucho una pregunta."),
   opciones: z.array(z.string()).describe("De 2 a 6 respuestas rápidas que la usuaria puede tocar, en su voz y de 1-4 palabras. Vacía si recomiendas un look."),
   preferencias: z.object({
     ocasion: z.enum(OCASIONES).nullable(),
@@ -62,8 +62,8 @@ const Respuesta = z.object({
 });
 type TRespuesta = z.infer<typeof Respuesta>;
 
-/* ---------- Instrucciones y base de conocimiento de Remi ---------- */
-const SISTEMA = `Eres Remi, el asesor de estilo de Occasio. Eres un camaleón: cambias de color con cada look, pero tu criterio es firme.
+/* ---------- Instrucciones y base de conocimiento de Cosi ---------- */
+const SISTEMA = `Eres Cosi, el asesor de estilo de Occasio. Eres un camaleón: cambias de color con cada look, pero tu criterio es firme.
 
 # Quién eres y cómo hablas
 - Hablas de tú, en español de España, cercano y con gracia, sin exagerar. Frases cortas: 1-3 por mensaje.
@@ -129,7 +129,7 @@ Responde siempre con el JSON del esquema. En «opciones» pon respuestas cortas 
 /* ---------- Utilidades ---------- */
 const enc = new TextEncoder();
 async function huella(texto: string): Promise<string> {
-  const h = await crypto.subtle.digest("SHA-256", enc.encode("occasio-remi:" + texto));
+  const h = await crypto.subtle.digest("SHA-256", enc.encode("occasio-cosi:" + texto));
   return Array.from(new Uint8Array(h)).slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -186,7 +186,7 @@ Deno.serve(async (req) => {
   const claveIA = Deno.env.get("ANTHROPIC_API_KEY");
   const url = Deno.env.get("SUPABASE_URL");
   const servicio = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!claveIA || !url || !servicio) return json({ error: "Remi no está configurado" }, 503);
+  if (!claveIA || !url || !servicio) return json({ error: "Cosi no está configurado" }, 503);
 
   /* Petición */
   let cuerpo: { mensajes?: unknown; contexto?: unknown };
@@ -208,10 +208,10 @@ Deno.serve(async (req) => {
     clave = "v:" + await huella(ip); limite = LIMITE_VISITANTE;
   }
   const [{ data: usado, error: e1 }, { data: total, error: e2 }] = await Promise.all([
-    admin.rpc("remi_contar", { p_clave: clave }),
-    admin.rpc("remi_contar", { p_clave: "total" }),
+    admin.rpc("cosi_contar", { p_clave: clave }),
+    admin.rpc("cosi_contar", { p_clave: "total" }),
   ]);
-  if (e1 || e2) { console.error("remi_contar", e1 ?? e2); return json({ error: "Falta ejecutar supabase/remi.sql" }, 503); }
+  if (e1 || e2) { console.error("cosi_contar", e1 ?? e2); return json({ error: "Falta ejecutar supabase/cosi.sql" }, 503); }
   if ((usado as number) > limite || (total as number) > LIMITE_TOTAL) return json({ error: "Límite diario alcanzado" }, 429);
 
   /* Claude */
@@ -232,13 +232,13 @@ Deno.serve(async (req) => {
     if (r.stop_reason === "refusal") {
       return json({ mensaje: "De eso no puedo ayudarte. ¿Volvemos a tu look?", opciones: ["Vale"], preferencias: null, recomendacion: null, animo: "duda", fin: false });
     }
-    if (!r.parsed_output) { console.error("remi: sin salida", r.stop_reason); return json({ error: "Respuesta incompleta" }, 502); }
+    if (!r.parsed_output) { console.error("cosi: sin salida", r.stop_reason); return json({ error: "Respuesta incompleta" }, 502); }
     return json(verificar(r.parsed_output, ctx));
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return json({ error: "IA saturada" }, 503);
-    if (e instanceof Anthropic.AuthenticationError) { console.error("remi: ANTHROPIC_API_KEY no válida"); return json({ error: "Remi no está configurado" }, 503); }
-    if (e instanceof Anthropic.APIError) { console.error("remi: API", e.status, e.message); return json({ error: "Error de la IA" }, 502); }
-    console.error("remi", e);
+    if (e instanceof Anthropic.AuthenticationError) { console.error("cosi: ANTHROPIC_API_KEY no válida"); return json({ error: "Cosi no está configurado" }, 503); }
+    if (e instanceof Anthropic.APIError) { console.error("cosi: API", e.status, e.message); return json({ error: "Error de la IA" }, 502); }
+    console.error("cosi", e);
     return json({ error: "Error interno" }, 500);
   }
 });

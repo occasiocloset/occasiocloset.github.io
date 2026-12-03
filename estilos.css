@@ -521,84 +521,84 @@ img,svg{display:block}
 .paleta p{display:flex;gap:7px;align-items:center;font-size:13.5px;color:var(--cafe-2)}
 
 /* =====================================================================
-   REMI · asesor de estilo
+   COSI · asesor de estilo
    ===================================================================== */
-.remi-av{--t:120px;position:relative;width:var(--t);aspect-ratio:360/435;flex:none}
-.remi-fig{position:absolute;inset:0;isolation:isolate;transform-origin:50% 96%;animation:remi-resp 4.2s ease-in-out infinite;transition:rotate .5s var(--out),translate .5s var(--out)}
-.remi-fig img{position:absolute;inset:0;width:100%;height:100%}
-.remi-c{opacity:0}
-.parpadea .remi-c{opacity:1}
-.remi-tinte{position:absolute;inset:0;background-color:var(--tinte,transparent);mix-blend-mode:color;opacity:0;pointer-events:none;
-  -webkit-mask:url(remi/remi-mascara.webp?v=1) center/100% 100% no-repeat;mask:url(remi/remi-mascara.webp?v=1) center/100% 100% no-repeat;
+.cosi-av{--t:120px;position:relative;width:var(--t);aspect-ratio:360/435;flex:none}
+.cosi-fig{position:absolute;inset:0;isolation:isolate;transform-origin:50% 96%;animation:cosi-resp 4.2s ease-in-out infinite;transition:rotate .5s var(--out),translate .5s var(--out)}
+.cosi-fig img{position:absolute;inset:0;width:100%;height:100%}
+.cosi-c{opacity:0}
+.parpadea .cosi-c{opacity:1}
+.cosi-tinte{position:absolute;inset:0;background-color:var(--tinte,transparent);mix-blend-mode:color;opacity:0;pointer-events:none;
+  -webkit-mask:url(cosi/cosi-mascara.webp?v=1) center/100% 100% no-repeat;mask:url(cosi/cosi-mascara.webp?v=1) center/100% 100% no-repeat;
   transition:opacity .8s var(--out),background-color .8s var(--out)}
-.parpadea .remi-tinte{-webkit-mask-image:url(remi/remi-mascara-ojos.webp?v=1);mask-image:url(remi/remi-mascara-ojos.webp?v=1)}
-.remi-av.tenido .remi-tinte{opacity:.6}
-.remi-av[data-animo=piensa] .remi-fig{rotate:-5deg;translate:0 -2px}
-.remi-av[data-animo=duda] .remi-fig{rotate:5deg}
-.remi-av[data-animo=feliz] .remi-fig{translate:0 -1px}
-.remi-av.salta{animation:remi-salta .5s var(--out)}
-.remi-puntos{position:absolute;right:-4%;top:6%;display:flex;gap:4px;padding:7px 9px;border-radius:999px;background:var(--papel);box-shadow:var(--sombra);opacity:0;scale:.6;transition:opacity .2s,scale .25s var(--out)}
-.remi-puntos i{width:6px;height:6px;border-radius:50%;background:var(--rtela);animation:remi-punto 1s ease-in-out infinite}
-.remi-puntos i:nth-child(2){animation-delay:.15s}.remi-puntos i:nth-child(3){animation-delay:.3s}
-.remi-av[data-animo=piensa] .remi-puntos{opacity:1;scale:1}
-@keyframes remi-resp{0%,100%{scale:1 1}50%{scale:1.012 1.022}}
-@keyframes remi-salta{0%{transform:none}35%{transform:translateY(-9px)}70%{transform:translateY(0) scaleY(.97)}100%{transform:none}}
-@keyframes remi-punto{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:1}}
-@keyframes remi-entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.parpadea .cosi-tinte{-webkit-mask-image:url(cosi/cosi-mascara-ojos.webp?v=1);mask-image:url(cosi/cosi-mascara-ojos.webp?v=1)}
+.cosi-av.tenido .cosi-tinte{opacity:.6}
+.cosi-av[data-animo=piensa] .cosi-fig{rotate:-5deg;translate:0 -2px}
+.cosi-av[data-animo=duda] .cosi-fig{rotate:5deg}
+.cosi-av[data-animo=feliz] .cosi-fig{translate:0 -1px}
+.cosi-av.salta{animation:cosi-salta .5s var(--out)}
+.cosi-puntos{position:absolute;right:-4%;top:6%;display:flex;gap:4px;padding:7px 9px;border-radius:999px;background:var(--papel);box-shadow:var(--sombra);opacity:0;scale:.6;transition:opacity .2s,scale .25s var(--out)}
+.cosi-puntos i{width:6px;height:6px;border-radius:50%;background:var(--rtela);animation:cosi-punto 1s ease-in-out infinite}
+.cosi-puntos i:nth-child(2){animation-delay:.15s}.cosi-puntos i:nth-child(3){animation-delay:.3s}
+.cosi-av[data-animo=piensa] .cosi-puntos{opacity:1;scale:1}
+@keyframes cosi-resp{0%,100%{scale:1 1}50%{scale:1.012 1.022}}
+@keyframes cosi-salta{0%{transform:none}35%{transform:translateY(-9px)}70%{transform:translateY(0) scaleY(.97)}100%{transform:none}}
+@keyframes cosi-punto{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:1}}
+@keyframes cosi-entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  .remi-fig,.remi-puntos i,.remi-av.salta,.remi-b{animation:none!important}
+  .cosi-fig,.cosi-puntos i,.cosi-av.salta,.cosi-b{animation:none!important}
 }
 
 /* Pantalla de conversación */
-.remi-pag [hidden]{display:none!important}
-.remi-cab{display:flex;align-items:center;gap:6px;padding:calc(var(--top) + 8px) 10px 0}
-.remi-id{flex:1;min-width:0}
-.remi-id b{display:block;font:800 18px/1.1 var(--sans);letter-spacing:-.02em}
-.remi-id small{display:block;font-size:12px;color:var(--cafe-2)}
-.remi-olvidar{padding:0 8px}
-.remi-esc{position:relative;display:grid;place-items:center;padding:2px 0 8px}
-.remi-esc::before{content:"";position:absolute;left:50%;bottom:10px;width:120px;height:16px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(58,42,38,.16),transparent)}
-.remi-esc .remi-av{--t:clamp(92px,15vh,124px)}
-.remi-chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 14px;display:flex;flex-direction:column;gap:10px}
-.remi-b{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;animation:remi-entra .28s var(--out) both}
-.remi-de{align-self:flex-start;background:var(--papel);box-shadow:var(--sombra);border-bottom-left-radius:6px}
-.remi-yo{align-self:flex-end;background:var(--vino);color:var(--lino);border-bottom-right-radius:6px}
-.remi-de:has(.remi-look){max-width:100%;width:100%}
-.remi-pie{padding:10px 16px calc(var(--bot) + 14px);border-top:1px solid var(--linea);background:var(--lino)}
-.remi-pie:has(.remi-ops:empty):has(.remi-esc-txt[hidden]){display:none}
-.remi-chips{max-height:34vh;overflow-y:auto}
-.remi-chips .chip{white-space:normal;text-align:left;min-height:40px;padding-block:8px}
-.remi-listo{margin-top:10px}
-.remi-esc-txt:not([hidden]){display:flex;gap:8px}
-.remi-ops:not(:empty)+.remi-esc-txt{margin-top:10px}
-.remi-esc-txt .btn{padding:0 14px;flex:none}
-.remi-piensa .remi-ops{opacity:.5;pointer-events:none}
+.cosi-pag [hidden]{display:none!important}
+.cosi-cab{display:flex;align-items:center;gap:6px;padding:calc(var(--top) + 8px) 10px 0}
+.cosi-id{flex:1;min-width:0}
+.cosi-id b{display:block;font:800 18px/1.1 var(--sans);letter-spacing:-.02em}
+.cosi-id small{display:block;font-size:12px;color:var(--cafe-2)}
+.cosi-olvidar{padding:0 8px}
+.cosi-esc{position:relative;display:grid;place-items:center;padding:2px 0 8px}
+.cosi-esc::before{content:"";position:absolute;left:50%;bottom:10px;width:120px;height:16px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(58,42,38,.16),transparent)}
+.cosi-esc .cosi-av{--t:clamp(92px,15vh,124px)}
+.cosi-chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.cosi-b{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;animation:cosi-entra .28s var(--out) both}
+.cosi-de{align-self:flex-start;background:var(--papel);box-shadow:var(--sombra);border-bottom-left-radius:6px}
+.cosi-yo{align-self:flex-end;background:var(--vino);color:var(--lino);border-bottom-right-radius:6px}
+.cosi-de:has(.cosi-look){max-width:100%;width:100%}
+.cosi-pie{padding:10px 16px calc(var(--bot) + 14px);border-top:1px solid var(--linea);background:var(--lino)}
+.cosi-pie:has(.cosi-ops:empty):has(.cosi-esc-txt[hidden]){display:none}
+.cosi-chips{max-height:34vh;overflow-y:auto}
+.cosi-chips .chip{white-space:normal;text-align:left;min-height:40px;padding-block:8px}
+.cosi-listo{margin-top:10px}
+.cosi-esc-txt:not([hidden]){display:flex;gap:8px}
+.cosi-ops:not(:empty)+.cosi-esc-txt{margin-top:10px}
+.cosi-esc-txt .btn{padding:0 14px;flex:none}
+.cosi-piensa .cosi-ops{opacity:.5;pointer-events:none}
 
 /* Look propuesto */
-.remi-look{margin-top:10px}
-.remi-nota{font-size:12.5px;color:var(--cafe-2);margin-bottom:8px}
-.remi-prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
-.remi-pr{background:#fff;border-radius:12px;padding:6px;box-shadow:inset 0 0 0 1px var(--linea)}
-.remi-pr img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.remi-pr img.entera{object-fit:contain}
-.remi-pr svg{width:100%;height:auto;aspect-ratio:1}
-.remi-pr figcaption{font-size:11.5px;line-height:1.25;margin-top:5px}
-.remi-pr figcaption small{display:block;color:var(--cafe-2)}
-.remi-pal{margin-top:10px}
-.remi-razon{margin-top:10px;font-size:14px}
-.remi-amiga{display:grid;grid-template-columns:76px 1fr;gap:4px 12px;align-items:center;margin-top:12px;padding:10px;border-radius:14px;background:var(--arena)}
-.remi-amiga .remi-pr{grid-row:span 2}
-.remi-amiga p{font-size:13.5px}
-.remi-amiga .btn{justify-self:start}
-.remi-val{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cosi-look{margin-top:10px}
+.cosi-nota{font-size:12.5px;color:var(--cafe-2);margin-bottom:8px}
+.cosi-prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.cosi-pr{background:#fff;border-radius:12px;padding:6px;box-shadow:inset 0 0 0 1px var(--linea)}
+.cosi-pr img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.cosi-pr img.entera{object-fit:contain}
+.cosi-pr svg{width:100%;height:auto;aspect-ratio:1}
+.cosi-pr figcaption{font-size:11.5px;line-height:1.25;margin-top:5px}
+.cosi-pr figcaption small{display:block;color:var(--cafe-2)}
+.cosi-pal{margin-top:10px}
+.cosi-razon{margin-top:10px;font-size:14px}
+.cosi-amiga{display:grid;grid-template-columns:76px 1fr;gap:4px 12px;align-items:center;margin-top:12px;padding:10px;border-radius:14px;background:var(--arena)}
+.cosi-amiga .cosi-pr{grid-row:span 2}
+.cosi-amiga p{font-size:13.5px}
+.cosi-amiga .btn{justify-self:start}
+.cosi-val{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
-/* Acceso a Remi (entrada y Hoy) */
-.remi-cta{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px 8px 8px;border-radius:16px;background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea);text-align:left;transition:transform .15s var(--out)}
-.remi-cta:active{transform:scale(.98)}
-.remi-cta .remi-av{--t:52px}
-.remi-cta span{flex:1;min-width:0}
-.remi-cta b{display:block;font-weight:800;font-size:15px}
-.remi-cta small{display:block;font-size:12.5px;color:var(--cafe-2);line-height:1.3}
-.remi-cta>.ico{flex:none;color:var(--cafe-2)}
-.con-tela>.remi-cta{margin-bottom:auto;margin-top:6px}
-.pant>.remi-cta{margin:2px 0 14px}
+/* Acceso a Cosi (entrada y Hoy) */
+.cosi-cta{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px 8px 8px;border-radius:16px;background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea);text-align:left;transition:transform .15s var(--out)}
+.cosi-cta:active{transform:scale(.98)}
+.cosi-cta .cosi-av{--t:52px}
+.cosi-cta span{flex:1;min-width:0}
+.cosi-cta b{display:block;font-weight:800;font-size:15px}
+.cosi-cta small{display:block;font-size:12.5px;color:var(--cafe-2);line-height:1.3}
+.cosi-cta>.ico{flex:none;color:var(--cafe-2)}
+.con-tela>.cosi-cta{margin-bottom:auto;margin-top:6px}
+.pant>.cosi-cta{margin:2px 0 14px}
